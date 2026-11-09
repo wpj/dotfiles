@@ -364,9 +364,11 @@ now(function()
     end
 
     local grep_files = function()
-        -- works only if cursor is on the valid file system entry
-        local cur_entry_path = minifiles.get_fs_entry().path
-        local cwd = vim.fs.dirname(cur_entry_path)
+        local entry = minifiles.get_fs_entry()
+        if entry == nil then
+            return vim.notify("Cursor is not on valid entry")
+        end
+        local cwd = entry.fs_type == "directory" and entry.path or vim.fs.dirname(entry.path)
 
         vim.notify("cwd: " .. cwd)
 
