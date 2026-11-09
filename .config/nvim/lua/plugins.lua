@@ -349,6 +349,7 @@ now(function()
     vim.pack.add({ 'https://github.com/nvim-mini/mini.files' })
 
     local minifiles = require("mini.files")
+    minifiles.setup()
 
     nmap("-", function()
         minifiles.open(vim.api.nvim_buf_get_name(0), true)
